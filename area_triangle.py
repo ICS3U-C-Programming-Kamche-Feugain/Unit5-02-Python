@@ -16,13 +16,21 @@ def calculate_area(height, base):
 def main():
     # This function gets the base and height
 
-    # this asks the user's input
-    height = int(input("Enter the height of the triangle (cm): "))
-    base = int(input("Enter the base of the triangle (cm): "))
-    print("")
+    try:
+        # this asks the user's input
+        height = float(input("Enter the height of the triangle (cm): "))
+        base = float(input("Enter the base of the triangle (cm): "))
+        print("")
 
-    # Call function
-    calculate_area(height, base)
+        # Check if values are positive
+        if height > 0 and base > 0:
+            calculate_area(height, base)
+
+        else:
+            print("Base and height should be positive numbers.")
+
+    except ValueError:
+        print("Base and height should be numbers.")
 
 
 if __name__ == "__main__":
